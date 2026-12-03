@@ -1,16 +1,13 @@
 <!doctype html><meta charset="utf-8"><title>390 check</title>
-<style>body{margin:0;background:#222;font:14px/1.4 sans-serif;color:#fff}iframe{width:390px;height:844px;border:0;display:block;margin:0 auto 16px}</style>
-<div id="wrap"></div>
+<style>html,body{margin:0;background:#1b1f26}iframe{width:390px;height:920px;border:0;display:block;margin:0 auto}</style>
+<iframe id="f"></iframe>
 <script>
-var tabs=['office','haru','gavis','sportrend','memo'];
-var w=document.getElementById('wrap');
-tabs.forEach(function(t){var d=document.createElement('div');d.style.textAlign='center';d.textContent=t;w.appendChild(d);
-var f=document.createElement('iframe');f.src='./index.html';f.dataset.tab=t;w.appendChild(f);});
-window.addEventListener('load',function(){
-  document.querySelectorAll('iframe').forEach(function(f){
-    f.onload=function(){setTimeout(function(){
-      try{var b=f.contentDocument.querySelector('.tab[data-tab="'+f.dataset.tab+'"]');if(b)b.click();}catch(e){}
-    },300);};
-  });
+var t=new URLSearchParams(location.search).get('t')||'office';
+var f=document.getElementById('f');
+f.addEventListener('load',function(){
+  setTimeout(function(){
+    try{var d=f.contentDocument;var b=d.querySelector('.tab[data-tab="'+t+'"]');if(b)b.click();}catch(e){document.title='ERR '+e.message;}
+  },400);
 });
+f.src='./index.html?v='+Date.now();
 </script>
