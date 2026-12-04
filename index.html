@@ -313,6 +313,71 @@
   .xbtn{width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:0;background:#f1f3f6;color:#6b7484;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .stitle{font-size:11.5px;font-weight:800;color:#8b93a1;margin:14px 0 7px;letter-spacing:.1px}
 
+  /* ---------- 모바일 발행 도우미 ---------- */
+  .tabs.six{gap:1px;padding:2px 9px 10px}
+  .tabs.six .tab{font-size:11.5px;padding:10px 1px;letter-spacing:-.6px}
+  .tabs.six .tab[data-tab="sportrend"]{font-size:11.5px}
+  .tab[data-tab="publish"]::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#e8a33d;margin-left:4px;vertical-align:2px}
+  .tab.active[data-tab="publish"]::after{background:#c07a08}
+
+  .pubbadge{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);border:1px solid var(--amber-line);color:var(--amber);font-size:10.5px;font-weight:800;letter-spacing:-.2px;padding:5px 10px;border-radius:999px;margin-bottom:11px}
+  .pubbadge .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .ptitlebig{font-size:16.5px;font-weight:800;letter-spacing:-.6px;line-height:1.42;word-break:keep-all}
+  .pubmeta{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .pubmeta span{font-size:10.5px;font-weight:750;color:#5d6675;background:#f4f6f9;border-radius:7px;padding:4px 7px;letter-spacing:-.2px}
+
+  .pbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:14px;padding:14px 12px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.4px;cursor:pointer;transition:transform .12s ease,background .16s,color .16s;text-decoration:none;text-align:center}
+  .pbtn:active{transform:scale(.985)}
+  .pbtn.col{flex-direction:column;gap:3px;padding:13px}
+  .pbtn.dark{background:var(--navy);color:#fff;box-shadow:0 5px 16px rgba(33,44,61,.20)}
+  .pbtn.soft{background:#eef1f6;color:#3d4655}
+  .pbtn.line{background:#fff;border:1.4px solid #e3e7ee;color:#3d4655}
+  .pbtn.done{background:var(--green-bg);color:var(--green);border-color:transparent;box-shadow:none}
+  .pbtn + .pbtn{margin-top:8px}
+  .pbtn small{font-size:10.5px;font-weight:700;opacity:.66;letter-spacing:-.2px}
+  .pbtn.done small{opacity:.8}
+
+  .step{display:flex;gap:10px;padding:9px 0}
+  .step + .step{border-top:1px solid #f2f4f7}
+  .step .sn{width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .step .sb{flex:1;font-size:12.5px;font-weight:650;color:#3d4655;line-height:1.5;letter-spacing:-.3px;word-break:keep-all}
+  .step .sb b{font-weight:800;color:#151b24}
+
+  .imgrow{display:flex;align-items:center;gap:10px;padding:10px 0}
+  .imgrow + .imgrow{border-top:1px solid #f2f4f7}
+  .imgrow .th{width:66px;height:48px;flex:0 0 66px;border-radius:10px;overflow:hidden;background:#eef1f5;display:block}
+  .imgrow .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .imgrow .im{flex:1;min-width:0}
+  .imgrow .im b{display:block;font-size:12px;font-weight:800;letter-spacing:-.3px}
+  .imgrow .im b em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 5px;margin-left:4px;letter-spacing:-.2px;vertical-align:1px}
+  .imgrow .im span{display:block;font-size:10.5px;color:#9aa2b1;font-weight:600;margin-top:3px;line-height:1.4;letter-spacing:-.2px}
+  .imgrow .ia{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+  .savebtn,.viewbtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:800;padding:7px 9px;border-radius:9px;letter-spacing:-.2px;white-space:nowrap;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .savebtn{background:var(--navy);color:#fff}
+  .viewbtn{background:#eef1f6;color:#4b5566}
+
+  .srcrow{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f2f4f7}
+  .srcrow span{flex:1;font-size:10.5px;color:#9aa2b1;font-weight:600;letter-spacing:-.2px;line-height:1.4}
+
+  .lrow2{display:flex;align-items:center;gap:9px;padding:10px 0}
+  .lrow2 + .lrow2{border-top:1px solid #f2f4f7}
+  .lrow2 .li{flex:1;min-width:0}
+  .lrow2 .li b{display:block;font-size:12px;font-weight:750;color:var(--ink);letter-spacing:-.3px;line-height:1.4;word-break:keep-all}
+  .lrow2 .li span{display:block;font-size:10px;color:#a9b0bd;font-weight:600;margin-top:2px;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  details.prev{margin-top:4px}
+  details.prev summary{list-style:none;cursor:pointer;background:#fff;border-radius:14px;padding:13px 14px;font-size:12px;font-weight:800;color:#5d6675;letter-spacing:-.3px;box-shadow:var(--shadow-sm);border:1px solid rgba(17,24,39,.03);display:flex;align-items:center;justify-content:space-between}
+  details.prev summary::-webkit-details-marker{display:none}
+  details.prev summary::after{content:"＋";font-size:13px;color:#b3bac6;font-weight:700}
+  details.prev[open] summary::after{content:"－"}
+  .prevbody{background:#fff;border:1px solid #eceef2;border-radius:14px;padding:14px 13px;margin-top:8px;font-size:12.5px;line-height:1.7;color:#3d4655;max-height:340px;overflow:auto;letter-spacing:-.2px}
+  .prevbody h3{font-size:13.5px;font-weight:800;color:#151b24;margin:16px 0 6px;letter-spacing:-.4px}
+  .prevbody h3:first-child{margin-top:0}
+  .prevbody p{margin:0 0 9px}
+  .prevbody table{border-collapse:collapse;width:100%;font-size:10.5px;margin:9px 0;table-layout:fixed}
+  .prevbody th,.prevbody td{border:1px solid #dfe3ea;padding:5px 6px;vertical-align:top;line-height:1.4}
+  .prevbody th{background:#f4f6f9;font-weight:800}
+
   /* ---------- gavis title studio ---------- */
   .tstudio{display:flex;flex-direction:column;gap:11px}
   .tinput{
@@ -404,8 +469,9 @@
       </div>
       <div class="live"><span class="dot"></span>21:30 LIVE</div>
     </header>
-    <nav class="tabs" role="tablist" aria-label="오피스 탭">
+    <nav class="tabs six" role="tablist" aria-label="오피스 탭">
       <button class="tab active" role="tab" aria-selected="true" data-tab="office">오피스</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="publish">발행</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="haru">하루한팁</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="gavis">GAVIS</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="sportrend">생활한끗</button>
@@ -461,6 +527,11 @@
           <span class="rt"><span class="nm">생활한끗</span><span class="mt">상품리뷰 · 공개 2편 · 오늘 방문 1</span></span>
           <span class="val">완료</span><i class="chev"></i>
         </button>
+        <button class="row" data-goto="tab:publish">
+          <span class="ico" style="background:linear-gradient(160deg,#e0a032,#c07a08);font-size:10.5px;letter-spacing:-.6px">발행</span>
+          <span class="rt"><span class="nm">폰 발행 도우미</span><span class="mt">하루한팁 10편 대기 · 제목·본문·사진 한 번에</span></span>
+          <span class="val">대기</span><i class="chev"></i>
+        </button>
         <button class="row" data-goto="tab:memo">
           <span class="ico" style="background:#5d6675;font-size:13px">✎</span>
           <span class="rt"><span class="nm">오늘 메모</span><span class="mt">인사이트 · 회피 원칙 · 할 일</span></span>
@@ -474,6 +545,78 @@
           매일 <b style="color:#3d4655">07:30</b> 초안 · 랜덤 발행 · <b style="color:#3d4655">21:30</b> 자동 분석<br>오늘 발행 2편(하루한팁 2 · GAVIS 0 · 생활한끗 0) · 색인 지연 6편
         </span>
       </div>
+    </section>
+
+    <!-- ================= 폰 발행 도우미 ================= -->
+    <section class="panel" id="p-publish" role="tabpanel">
+      <div class="card">
+        <span class="pubbadge"><span class="dot"></span>발행 대기 · 폰에서 3단계</span>
+        <div class="bhead" id="pubHead" style="margin-bottom:12px">
+          <span class="ico g">365</span>
+          <span class="bt"><h2>하루한팁 365 · 10편</h2><p>@ballog365 · 카테고리 AI 활용법</p></span>
+          <span class="status amber"><span class="d"></span>대기</span>
+        </div>
+        <div class="ptitlebig" id="pubTitle">챗GPT 닷츠 쇼핑 시작 — 8곳 연결 확인, 쿠팡·네이버는 빠졌습니다</div>
+        <div class="pubmeta" id="pubMeta"></div>
+        <div class="note">복사만 누르면 돼요. 네이버 앱으로 옮겨 붙여넣고 사진 3장만 넣으면 끝입니다.</div>
+      </div>
+
+      <div class="sec"><h3>발행 순서</h3><span class="more">3단계</span></div>
+      <div class="card tight">
+        <div class="step">
+          <span class="sn">1</span>
+          <span class="sb"><b>제목·본문 복사</b> → 네이버 글쓰기 제목칸, 본문칸에 붙여넣기. 소제목·굵게·표까지 그대로 들어갑니다.</span>
+        </div>
+        <div class="step">
+          <span class="sn">2</span>
+          <span class="sb"><b>사진 3장 저장</b> → 본문의 <b>‘📷 사진 N 자리’</b> 줄을 지우고 그 자리에 사진을 넣으세요. 대표 이미지는 사진 1입니다.</span>
+        </div>
+        <div class="step">
+          <span class="sn">3</span>
+          <span class="sb"><b>태그·관련글 붙이고 발행</b> → 태그 13개를 태그칸에, 링크 2개는 인용구 아래에 붙이고 Enter.</span>
+        </div>
+      </div>
+
+      <div class="sec"><h3>한 번에 복사</h3><span class="more">탭하면 복사</span></div>
+      <div class="card">
+        <button type="button" class="pbtn soft" id="btnTitle">제목 복사</button>
+        <button type="button" class="pbtn dark col" id="btnBody">본문 서식 복사 (네이버 에디터용)<small>굵게 · 소제목 · 표까지 그대로</small></button>
+        <button type="button" class="pbtn line" id="btnBodyPlain">본문 텍스트만 복사</button>
+        <div class="note">서식 복사는 <b>네이버 에디터용</b>입니다. 표가 깨져 붙으면 ‘본문 텍스트만 복사’로 붙이고 표 3개만 직접 넣으세요.</div>
+      </div>
+
+      <div class="sec"><h3>사진 3장</h3><span class="more">저장 → 본문 자리에</span></div>
+      <div class="card tight">
+        <div id="pubImages"></div>
+        <div class="srcrow">
+          <span>사진은 모두 오픈AI 배포 이미지와 공지 화면이에요. 아래 출처 한 줄을 사진 밑에 넣어 주세요.</span>
+          <button type="button" class="copybtn" id="btnSource">출처: 오픈AI 복사</button>
+        </div>
+      </div>
+
+      <div class="sec"><h3>태그 13개</h3><span class="more">태그칸에 붙여넣기</span></div>
+      <div class="card tight">
+        <div class="tags" id="pubTags"></div>
+        <button type="button" class="pbtn line" id="btnTags" style="margin-top:11px">태그 13개 한 번에 복사</button>
+      </div>
+
+      <div class="sec"><h3>함께 읽으면 좋은 글</h3><span class="more">인용구 + OG카드</span></div>
+      <div class="card tight">
+        <div id="pubLinks"></div>
+        <div class="note">본문 맨 아래 인용구(6번) 안에 두 URL을 붙여넣고 Enter를 누르면 미리보기 카드가 됩니다.</div>
+      </div>
+
+      <div class="sec"><h3>네이버로 이동</h3><span class="more">앱 또는 웹</span></div>
+      <a class="pbtn dark" id="pubOpen" href="https://m.blog.naver.com/PostWriteForm.naver?blogId=ballog365" target="_blank" rel="noopener">네이버 블로그 글쓰기 열기</a>
+      <div style="text-align:center;margin:9px 0 2px"><a href="https://blog.naver.com/ballog365/postwrite" target="_blank" rel="noopener" style="font-size:11px;color:#9aa2b1;font-weight:650;text-decoration:none;letter-spacing:-.2px">PC에서 열기 (blog.naver.com/ballog365/postwrite)</a></div>
+
+      <div class="sec"><h3>붙여넣을 모양</h3><span class="more">눌러서 펼치기</span></div>
+      <details class="prev">
+        <summary>본문 미리보기</summary>
+        <div class="prevbody" id="prevBody"></div>
+      </details>
+
+      <div class="note" style="margin:10px 4px 0">복사가 안 되면 크롬·삼성 인터넷에서 열어 주세요. 네이버 앱 안 브라우저는 클립보드를 막는 경우가 있습니다.</div>
     </section>
 
     <!-- ================= 하루한팁 365 ================= -->
@@ -1296,6 +1439,8 @@
 }
 </script>
 
+<!-- ============ 하루한팁 365 · 10편 발행 데이터 ============ -->
+<script src="assets/post10/post-data.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1307,6 +1452,7 @@
     haru: document.getElementById('p-haru'),
     gavis: document.getElementById('p-gavis'),
     sportrend: document.getElementById('p-sportrend'),
+    publish: document.getElementById('p-publish'),
     memo: document.getElementById('p-memo')
   };
 
@@ -1590,6 +1736,155 @@
       fallback();
     }
   }
+
+  /* ---------- 모바일 발행 도우미 : 리치 텍스트 복사 ---------- */
+  function flashBtn(btn, label){
+    if(!btn) return;
+    if(!btn.getAttribute('data-old')) btn.setAttribute('data-old', btn.innerHTML);
+    btn.textContent = label;
+    btn.classList.add('done');
+    setTimeout(function(){ btn.innerHTML = btn.getAttribute('data-old'); btn.classList.remove('done'); }, 1600);
+  }
+
+  function copyRich(htmlStr, plainStr, btn){
+    function okToast(){
+      toast('본문 서식 복사됨 — 네이버 에디터에 붙여넣으세요', false, 3000);
+      flashBtn(btn, '복사됨!');
+    }
+    function plainFallback(){
+      copyText(plainStr, btn, '텍스트로 복사됨 — 표는 직접 넣어 주세요');
+    }
+    function selectFallback(){
+      var d = document.createElement('div');
+      d.setAttribute('contenteditable', 'true');
+      d.style.cssText = 'position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden;opacity:0';
+      d.innerHTML = htmlStr;
+      document.body.appendChild(d);
+      var sel = window.getSelection();
+      var range = document.createRange();
+      range.selectNodeContents(d);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = false;
+      try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+      sel.removeAllRanges();
+      document.body.removeChild(d);
+      if(ok) okToast(); else plainFallback();
+    }
+    var canWrite = !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem && window.isSecureContext);
+    if(!canWrite){ selectFallback(); return; }
+    try{
+      var item = new ClipboardItem({
+        'text/html': new Blob([htmlStr], {type:'text/html'}),
+        'text/plain': new Blob([plainStr], {type:'text/plain'})
+      });
+      navigator.clipboard.write([item]).then(okToast, selectFallback);
+    }catch(e){ selectFallback(); }
+  }
+
+  var PUB = window.POST10 || null;
+
+  function mk(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  function renderPublish(){
+    var imgBox  = document.getElementById('pubImages');
+    var tagBox  = document.getElementById('pubTags');
+    var linkBox = document.getElementById('pubLinks');
+    var metaBox = document.getElementById('pubMeta');
+    var openBtn = document.getElementById('pubOpen');
+    var ids = ['btnTitle','btnBody','btnBodyPlain','btnSource','btnTags'];
+    var btns = ids.map(function(id){ return document.getElementById(id); });
+
+    if(!PUB){
+      if(imgBox) imgBox.appendChild(mk('div','note','발행 데이터(post-data.js)를 읽지 못했어요. 새로고침해 주세요.'));
+      btns.forEach(function(b){
+        if(b) b.addEventListener('click', function(){ toast('발행 데이터를 읽지 못했어요 — 새로고침해 주세요', true); });
+      });
+      return;
+    }
+
+    var h2 = document.querySelector('#pubHead .bt h2');
+    if(h2) h2.textContent = PUB.blog + ' · ' + PUB.postNo;
+    var hp = document.querySelector('#pubHead .bt p');
+    if(hp) hp.textContent = PUB.handle + ' · 카테고리 ' + PUB.category;
+    var tt = document.getElementById('pubTitle');
+    if(tt) tt.textContent = PUB.title;
+    if(metaBox){
+      [ '제목 ' + PUB.title.length + '자',
+        '본문 ' + PUB.bodyChars.toLocaleString() + '자',
+        '사진 ' + PUB.images.length + '장',
+        '태그 ' + PUB.tags.length + '개',
+        PUB.date ].forEach(function(t){ metaBox.appendChild(mk('span', null, t)); });
+    }
+    if(openBtn) openBtn.setAttribute('href', PUB.naverMobile);
+
+    if(imgBox){
+      PUB.images.forEach(function(im){
+        var row = mk('div','imgrow');
+        var th = mk('a','th');
+        th.href = im.src; th.target = '_blank'; th.rel = 'noopener';
+        var img = mk('img');
+        img.src = im.src; img.alt = im.label + ' — ' + im.desc; img.loading = 'lazy';
+        th.appendChild(img);
+        var info = mk('div','im');
+        var lb = mk('b', null, im.label);
+        if(im.rep) lb.appendChild(mk('em', null, '대표'));
+        info.appendChild(lb);
+        info.appendChild(mk('span', null, im.desc));
+        info.appendChild(mk('span', null, im.place + ' · ' + im.meta));
+        var acts = mk('div','ia');
+        var sv = mk('a','savebtn','저장');
+        sv.href = im.src; sv.setAttribute('download', im.file);
+        var vw = mk('a','viewbtn','크게');
+        vw.href = im.src; vw.target = '_blank'; vw.rel = 'noopener';
+        acts.appendChild(sv); acts.appendChild(vw);
+        row.appendChild(th); row.appendChild(info); row.appendChild(acts);
+        imgBox.appendChild(row);
+      });
+    }
+
+    if(tagBox){
+      PUB.tags.forEach(function(t){ tagBox.appendChild(mk('span','tagchip',t)); });
+    }
+
+    if(linkBox){
+      PUB.links.forEach(function(l){
+        var row = mk('div','lrow2');
+        var li = mk('div','li');
+        li.appendChild(mk('b', null, l.label));
+        li.appendChild(mk('span', null, l.url));
+        var cp = mk('button','copybtn','링크 복사');
+        cp.type = 'button';
+        cp.addEventListener('click', function(){ copyText(l.url, cp, '링크 복사됨!'); });
+        row.appendChild(li); row.appendChild(cp);
+        linkBox.appendChild(row);
+      });
+    }
+
+    var pv = document.getElementById('prevBody');
+    if(pv) pv.innerHTML = PUB.bodyHtml;
+
+    var bt = document.getElementById('btnTitle');
+    var bb = document.getElementById('btnBody');
+    var bp = document.getElementById('btnBodyPlain');
+    var bs = document.getElementById('btnSource');
+    var bg = document.getElementById('btnTags');
+    if(bt) bt.addEventListener('click', function(){ copyText(PUB.title, bt, '제목 복사됨!'); });
+    if(bb) bb.addEventListener('click', function(){ copyRich(PUB.bodyHtml, PUB.bodyText, bb); });
+    if(bp) bp.addEventListener('click', function(){ copyText(PUB.bodyText, bp, '본문 텍스트만 복사됨'); });
+    if(bs) bs.addEventListener('click', function(){ copyText(PUB.source, bs, '출처 복사됨'); });
+    if(bg){
+      bg.textContent = '태그 ' + PUB.tags.length + '개 한 번에 복사';
+      bg.addEventListener('click', function(){ copyText(PUB.tags.join(' '), bg, '태그 ' + PUB.tags.length + '개 복사됨!'); });
+    }
+  }
+
+  renderPublish();
 
   /* ---------- title / tag library ---------- */
   function loadTitle(t){
