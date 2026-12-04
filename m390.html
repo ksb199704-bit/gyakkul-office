@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>390 check</title></head>
 <body style="margin:0;background:#888;display:flex;justify-content:center">
 <script>
-var t=(location.search.split('t=')[1]||'office');
-document.write('<iframe src="index.html?v=20261204#'+t+'" style="width:390px;height:844px;border:0;background:#fff"></iframe>');
+var t=(location.search.split('t=')[1]||'office').split('&')[0];
+document.write('<iframe src="index.html?cb='+Date.now()+'#'+t+'" style="width:390px;height:844px;border:0;background:#fff"></iframe>');
 </script>
 </body></html>
