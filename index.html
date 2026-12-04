@@ -581,8 +581,8 @@
       <div class="card">
         <button type="button" class="pbtn soft" id="btnTitle">제목 복사</button>
         <button type="button" class="pbtn dark col" id="btnBody">본문 전체 복사 (모바일 앱용 · 굵기 번짐 없음)<small>글자만 · 표는 줄 목록으로</small></button>
-        <button type="button" class="pbtn line" id="btnBodyHtml">PC 에디터용 서식 복사 (HTML)</button>
-        <div class="note" id="pubNote">붙여넣은 뒤 소제목 9줄만 굵게/제목 스타일로 바꿔 주세요.</div>
+        <button type="button" class="pbtn line" id="btnBodyHtml">서식 포함 복사 (기본 16 · 소제목 24 볼드)</button>
+        <div class="note" id="pubNote">서식 포함 복사는 소제목이 <b>24px 볼드</b>로 그대로 들어가요. 글자만 복사했을 때만 소제목 9줄을 굵게/제목 스타일로 바꿔 주세요.</div>
       </div>
 
       <div class="sec"><h3>사진 3장</h3><span class="more">저장 → 본문 자리에</span></div>
@@ -1440,7 +1440,7 @@
 </script>
 
 <!-- ============ 하루한팁 365 · 10편 발행 데이터 ============ -->
-<script src="assets/post10/post-data.js?v=7"></script>
+<script src="assets/post10/post-data.js?v=9"></script>
 <script>
 (function(){
   'use strict';
@@ -1871,8 +1871,9 @@
 
     var noteEl = document.getElementById('pubNote');
     if(noteEl){
-      var hcount = String(PUB.bodyHtml || '').split('font-size:19px').length - 1;
-      noteEl.innerHTML = '붙여넣은 뒤 소제목 ' + (hcount ? '<b>' + hcount + '줄</b>만' : '줄만') + ' 굵게/제목 스타일로 바꿔 주세요.';
+      var hcount = String(PUB.bodyHtml || '').split('font-size:24px').length - 1;
+      noteEl.innerHTML = '서식 포함 복사는 본문 <b>16px</b> · 소제목 <b>24px 볼드</b>로 그대로 들어가요. '
+        + '글자만 복사했을 때만 소제목 ' + (hcount ? '<b>' + hcount + '줄</b>을' : '줄을') + ' 굵게/제목 스타일로 바꿔 주세요.';
     }
 
     var bt = document.getElementById('btnTitle');
