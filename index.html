@@ -565,7 +565,7 @@
       <div class="card tight">
         <div class="step">
           <span class="sn">1</span>
-          <span class="sb"><b>제목·본문 복사</b> → 네이버 글쓰기 제목칸, 본문칸에 붙여넣기. 소제목·굵게가 함께 들어가고, 표는 ‘• 키 — 값’ 줄로 들어갑니다.</span>
+          <span class="sb"><b>제목·본문 복사</b> → 네이버 글쓰기 제목칸, 본문칸에 붙여넣기. 폰에서는 글자만 들어가고, 표는 ‘• 키 — 값’ 줄로 들어갑니다.</span>
         </div>
         <div class="step">
           <span class="sn">2</span>
@@ -580,9 +580,9 @@
       <div class="sec"><h3>한 번에 복사</h3><span class="more">탭하면 복사</span></div>
       <div class="card">
         <button type="button" class="pbtn soft" id="btnTitle">제목 복사</button>
-        <button type="button" class="pbtn dark col" id="btnBody">본문 서식 복사 (모바일 앱용)<small>굵게 · 소제목 유지 · 표는 줄 목록으로</small></button>
-        <button type="button" class="pbtn line" id="btnBodyPlain">본문 텍스트만 복사</button>
-        <div class="note">서식 복사는 <b>네이버 모바일 앱</b>에 붙이는 용도입니다. 앱은 표를 못 받아서, 표 3개는 <b>‘• 요금제 — 값’ 줄 목록</b>으로 바꿔 넣었어요. 붙인 뒤 소제목이 그냥 굵은 줄로 보이면 그 줄만 ‘제목’ 스타일로 바꿔 주세요. 표로 꼭 넣고 싶은 줄은 앱 편집기 ‘표’로 직접 만들면 됩니다. 붙였는데 <b>전체가 굵게</b> 들어오면 본문 전체를 선택해 굵게(B)를 한 번 눌러 끄면 됩니다.</div>
+        <button type="button" class="pbtn dark col" id="btnBody">본문 전체 복사 (모바일 앱용 · 굵기 번짐 없음)<small>글자만 · 표는 줄 목록으로</small></button>
+        <button type="button" class="pbtn line" id="btnBodyHtml">PC 에디터용 서식 복사 (HTML)</button>
+        <div class="note" id="pubNote">붙여넣은 뒤 소제목 9줄만 굵게/제목 스타일로 바꿔 주세요.</div>
       </div>
 
       <div class="sec"><h3>사진 3장</h3><span class="more">저장 → 본문 자리에</span></div>
@@ -1440,7 +1440,7 @@
 </script>
 
 <!-- ============ 하루한팁 365 · 10편 발행 데이터 ============ -->
-<script src="assets/post10/post-data.js?v=6"></script>
+<script src="assets/post10/post-data.js?v=7"></script>
 <script>
 (function(){
   'use strict';
@@ -1797,7 +1797,7 @@
     var linkBox = document.getElementById('pubLinks');
     var metaBox = document.getElementById('pubMeta');
     var openBtn = document.getElementById('pubOpen');
-    var ids = ['btnTitle','btnBody','btnBodyPlain','btnSource','btnTags'];
+    var ids = ['btnTitle','btnBody','btnBodyHtml','btnSource','btnTags'];
     var btns = ids.map(function(id){ return document.getElementById(id); });
 
     if(!PUB){
@@ -1869,14 +1869,20 @@
     var pv = document.getElementById('prevBody');
     if(pv) pv.innerHTML = PUB.bodyHtml;
 
+    var noteEl = document.getElementById('pubNote');
+    if(noteEl){
+      var hcount = String(PUB.bodyHtml || '').split('font-size:19px').length - 1;
+      noteEl.innerHTML = '붙여넣은 뒤 소제목 ' + (hcount ? '<b>' + hcount + '줄</b>만' : '줄만') + ' 굵게/제목 스타일로 바꿔 주세요.';
+    }
+
     var bt = document.getElementById('btnTitle');
     var bb = document.getElementById('btnBody');
-    var bp = document.getElementById('btnBodyPlain');
+    var bh = document.getElementById('btnBodyHtml');
     var bs = document.getElementById('btnSource');
     var bg = document.getElementById('btnTags');
     if(bt) bt.addEventListener('click', function(){ copyText(PUB.title, bt, '제목 복사됨!'); });
-    if(bb) bb.addEventListener('click', function(){ copyRich(PUB.bodyHtml, PUB.bodyText, bb); });
-    if(bp) bp.addEventListener('click', function(){ copyText(PUB.bodyText, bp, '본문 텍스트만 복사됨'); });
+    if(bb) bb.addEventListener('click', function(){ copyText(PUB.bodyText, bb, '본문 전체 복사됨 — 붙여넣고 소제목만 굵게 바꿔 주세요'); });
+    if(bh) bh.addEventListener('click', function(){ copyRich(PUB.bodyHtml, PUB.bodyText, bh); });
     if(bs) bs.addEventListener('click', function(){ copyText(PUB.source, bs, '출처 복사됨'); });
     if(bg){
       bg.textContent = '태그 ' + PUB.tags.length + '개 한 번에 복사';
