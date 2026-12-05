@@ -761,7 +761,7 @@
         <div class="note" style="margin-top:6px">전일 글 — 록클리어 <b style="color:#3d4655">공감 18</b>·댓글 3(키워드 1페이지 밖으로 하락). 블로그 최고 반응은 KIA 네일 <b style="color:#3d4655">204 · 144</b>, 화이트 51 · 10, 두산 벤자민 47 · 24. 오늘 새 글 3편은 모두 12/04 새벽에 발행됐습니다.</div>
       </div>
 
-      <div class="sec"><h3>제목 스튜디오</h3><span class="more">20자 · 40자 잘림 체크</span></div>
+      <div class="sec"><h3>제목 스튜디오</h3><span class="more">20자 · 46자 체크</span></div>
       <div class="card">
         <div class="tstudio">
           <div>
@@ -769,7 +769,7 @@
                    placeholder="제목을 입력하거나, 아래 보관함 제목을 눌러 불러오세요" aria-label="GAVIS 제목 미리보기 입력">
             <div class="trowtop">
               <span class="tnum"><b id="tCount">0</b>자</span>
-              <span class="tbadge" id="tBadge"><span class="d"></span><span id="tBadgeTx">32~40자 권장</span></span>
+              <span class="tbadge" id="tBadge"><span class="d"></span><span id="tBadgeTx">36~46자 권장</span></span>
               <button class="tclear" id="tClear" type="button">지우기</button>
             </div>
           </div>
@@ -804,6 +804,7 @@
             <span class="qchk" id="qQ">물음표 <b>0</b>개</span>
             <span class="qchk" id="qNum">앞 20자 숫자 <b>없음</b></span>
           </div>
+          <div class="note" style="margin-top:9px">After 기본 — 가정+판정?+여파 / 숫자+감정어 / 인용 대사. 선수명은 앞 20자, 감정어·여파 절 포함 46자까지. 약점 수치(타율 0.239)는 앞에 두지 않습니다.</div>
         </div>
       </div>
 
@@ -1641,7 +1642,7 @@
   var qNum = document.getElementById('qNum');
   var tLibEl = document.getElementById('tLib');
   var tLibDate = document.getElementById('tLibDate');
-  var TOPIC_CUT = 20, HOME_MAX = 40;
+  var TOPIC_CUT = 20, HOME_MAX = 46;
 
   function charLen(s){ return Array.from(s).length; }
 
@@ -1664,9 +1665,12 @@
     } else if(n <= 42){
       tHomeStat.className = 'hstat cut';
       tHomeStat.textContent = n + '자 · 경계 구간, 잘릴 수 있어요';
+    } else if(n <= HOME_MAX){
+      tHomeStat.className = 'hstat cut';
+      tHomeStat.textContent = n + '자 · 끝이 잘릴 수 있음 (After 허용 46자)';
     } else {
       tHomeStat.className = 'hstat cut';
-      tHomeStat.textContent = n + '자 · 홈판 카드에서 잘림 (40자 이하 권장)';
+      tHomeStat.textContent = n + '자 · 46자 초과, 줄여 주세요';
     }
   }
 
@@ -1678,11 +1682,11 @@
 
     if(tCount) tCount.textContent = n;
     if(tBadge && tBadgeTx){
-      var cls = 'tbadge', tx = '32~40자 권장';
-      if(n === 0){ cls = 'tbadge'; tx = '32~40자 권장'; }
-      else if(n < 32){ cls = 'tbadge warn'; tx = '짧음 · 32~40자'; }
-      else if(n <= HOME_MAX){ cls = 'tbadge ok'; tx = '권장 구간'; }
-      else { cls = 'tbadge warn'; tx = '40자 초과'; }
+      var cls = 'tbadge', tx = '36~46자 권장';
+      if(n === 0){ cls = 'tbadge'; tx = '36~46자 권장'; }
+      else if(n < 36){ cls = 'tbadge warn'; tx = '짧음 · 36~46자'; }
+      else if(n <= HOME_MAX){ cls = 'tbadge ok'; tx = '권장 구간 · After 46자'; }
+      else { cls = 'tbadge warn'; tx = '46자 초과'; }
       tBadge.className = cls;
       tBadgeTx.textContent = tx;
     }
