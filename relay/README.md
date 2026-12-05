@@ -20,7 +20,6 @@ curl -fsSL https://ksb199704-bit.github.io/gyakkul-office/relay/setup.sh -o ~/se
 ```bash
 bash ~/start_relay.sh
 ```
-
 무선 디버깅 포트(처음 한 번은 페어링 코드)를 물어보고, 마지막에 두 줄을 보여 줍니다.
 
 ```
@@ -53,8 +52,15 @@ bash ~/start_relay.sh
 | POST | `/launch` | `{"package":"com.android.chrome"}` |
 | POST | `/adb` | `{"action":"connect","port":37123}` / `pair` + `code` / `devices` |
 
-## 보안
+## 운영 팁
 
+- 태블릿은 충전기를 꽂고 화면 꺼짐 시간을 길게 두세요.
+- `설정 → 앱 → Termux → 배터리 → 제한 없음` 으로 두면 벤더 절전 기능이 Termux를 죽이지 않습니다.
+- Termux를 최근 앱 목록에서 밀어 지우면 원격 제어가 끊깁니다.
+- 재부팅 뒤에는 무선 디버깅을 다시 켜고 `bash ~/start_relay.sh` 를 다시 실행해야 합니다 (포트가 바뀝니다).
+- 한글 붙여넣기가 안 되는 앱이 있으면 같은 자리를 길게 눌러(`/swipe` x1=x2, ms=800) 나오는 '붙여넣기'를 누르면 됩니다.
+
+## 보안
 - 서버는 `127.0.0.1` 에서만 열리고, 바깥에는 Cloudflare 터널로만 나갑니다.
 - 퀵 터널 주소는 임의 문자열이지만 공개 주소이므로 **비밀 토큰을 아는 사람만** 조작할 수 있습니다.
 - 토큰은 `~/.gyakkul_relay/token` (권한 600)에 있습니다. 바꾸려면 그 파일을 지우고 `setup.sh`를 다시 실행하세요.
