@@ -60,8 +60,9 @@ say " 갸꿀 릴레이 (우회 터널) 를 시작합니다."
 bar
 
 if ! command -v ssh >/dev/null 2>&1; then
-  say "· openssh 설치 중... (처음 1회만)"
-  pkg install -y openssh >/dev/null 2>&1 || true
+  say "· openssh 설치 중... (처음 1회만, 10~20초 걸려요)"
+  pkg update -y || true
+  pkg install -y openssh || true
 fi
 
 if ! command -v ssh >/dev/null 2>&1; then
