@@ -61,8 +61,12 @@ bar
 
 if ! command -v ssh >/dev/null 2>&1; then
   say "· openssh 설치 중... (처음 1회만, 10~20초 걸려요)"
-  pkg update -y || true
-  pkg install -y openssh || true
+  SRC_LIST="${PREFIX:-/data/data/com.termux/files/usr}/etc/apt/sources.list"
+  if [ -f "$SRC_LIST" ]; then
+    printf 'deb https://packages.termux.dev/apt/termux-main stable main\n' > "$SRC_LIST"
+  fi
+  apt-get update -y || true
+  apt-get install -y -o Dpkg::Options::="--force-confold" openssh || true
 fi
 
 if ! command -v ssh >/dev/null 2>&1; then
